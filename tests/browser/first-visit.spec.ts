@@ -94,8 +94,10 @@ test('the note holds for nine seconds and leaves without a fade under reduced mo
   await expect(note(page)).toBeVisible();
   await page.clock.runFor(8500);
   await expect(note(page)).toBeVisible();
-  await page.clock.runFor(550);
-  await expect(note(page)).toBeHidden();
+  await page.clock.runFor(10);
+  // Read once, without auto-retry: a 400 ms fade would still show the note here.
+  await page.clock.runFor(500);
+  expect(await note(page).evaluate((el) => (el as HTMLElement).hidden)).toBe(true);
   await expect(root(page)).toHaveAttribute('data-revealed', 'false');
 });
 
@@ -174,4 +176,56 @@ test('a page opened in a background tab waits until it is shown', async ({ page 
   await page.evaluate(() => (window as unknown as { showPage: () => void }).showPage());
   await expect(note(page)).toBeVisible();
   expect(await seen(page)).toBe('1');
+});
+
+test('assistive-technology clicks end the introduction like any other interaction', async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto('/');
+  await expect(note(page)).toBeVisible();
+  // Screen readers activate controls with a click event and no pointer press.
+  await page.evaluate(() => {
+    const reveal = document.querySelector<HTMLButtonElement>('[data-reveal]')!;
+    reveal.click();
+    reveal.click();
+  });
+  await page.clock.runFor(10000);
+  await expect(root(page)).toHaveAttribute('data-revealed', 'true');
+  await expect(page.locator('[data-past-entry]')).toBeVisible();
+  await expect(note(page)).toBeHidden();
+});
+
+test('a reader opened by assistive technology keeps a normal Highlight when closed', async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto('/');
+  await expect(note(page)).toBeVisible();
+  await page.evaluate(() => document.querySelector<HTMLElement>('[data-fragment]')!.click());
+  await expect(page.locator('[data-paper-reader]')).toBeVisible();
+  await page.clock.runFor(10000);
+  await page.evaluate(() => document.querySelector<HTMLElement>('[data-reader-close]')!.click());
+  await expect(page.locator('[data-paper-reader]')).toBeHidden();
+  await expect(root(page)).toHaveAttribute('data-revealed', 'true');
+  await expect(page.locator('[data-past-entry]')).toBeVisible();
+});
+
+test('a background tab skips the note if another tab already showed it', async ({ page }) => {
+  await page.addInitScript(() => {
+    let state: DocumentVisibilityState = 'hidden';
+    Object.defineProperty(document, 'visibilityState', { get: () => state });
+    (window as unknown as { showPage: () => void }).showPage = () => {
+      state = 'visible';
+      document.dispatchEvent(new Event('visibilitychange'));
+    };
+  });
+  await page.goto('/');
+  await page.evaluate(() => {
+    localStorage.setItem('lanting-intro-seen', '1');
+    (window as unknown as { showPage: () => void }).showPage();
+  });
+  await page.waitForTimeout(300);
+  await expect(note(page)).toBeHidden();
+  await expect(root(page)).not.toHaveAttribute('data-revealed', 'true');
 });

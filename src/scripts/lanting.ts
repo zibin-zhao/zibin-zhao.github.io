@@ -322,7 +322,8 @@ if (root && dialog) {
       }
     };
     if (storage(false)) return;
-    const interactions = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const;
+    // click covers assistive technology, which activates controls without a pointer press.
+    const interactions = ['pointerdown', 'click', 'keydown', 'wheel', 'touchstart'] as const;
     let timer = 0;
     // Interaction keeps a normal Highlight (with 昔); pressing 一觀 then toggles it off through
     // its own click as usual. Running out of time restores the original manuscript.
@@ -341,7 +342,8 @@ if (root && dialog) {
       if (event.pointerType !== 'touch') finish(true);
     };
     const begin = () => {
-      if (dialog!.open || root!.dataset.revealed === 'true') return;
+      // Another tab may have shown the note while this one waited in the background.
+      if (dialog!.open || root!.dataset.revealed === 'true' || storage(false)) return;
       storage(true);
       setRevealed(true);
       // The history glyph belongs to a deliberate Highlight, not to the introduction.
