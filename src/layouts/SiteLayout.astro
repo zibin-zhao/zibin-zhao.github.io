@@ -43,7 +43,11 @@ const schema = {
     <title>{title}</title><meta name="description" content={description} /><meta
       name="theme-color"
       content="#e7ddc8"
-    /><link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    /><link rel="icon" href="/favicon.ico" sizes="32x32" /><link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {
       notFound ? (
         <meta name="robots" content="noindex" />
@@ -80,7 +84,7 @@ const schema = {
       property="og:locale"
       content={lang === 'en' ? 'en_US' : 'zh_CN'}
     /><meta property="og:locale:alternate" content={lang === 'en' ? 'zh_CN' : 'en_US'} />
-    <meta property="og:image" content="https://zibinzhao.com/og.png" /><meta
+    <meta property="og:image" content="https://zibinzhao.com/og.jpg" /><meta
       property="og:image:width"
       content="1200"
     /><meta property="og:image:height" content="630" /><meta
@@ -92,7 +96,7 @@ const schema = {
       content={title}
     /><meta name="twitter:description" content={description} /><meta
       name="twitter:image"
-      content="https://zibinzhao.com/og.png"
+      content="https://zibinzhao.com/og.jpg"
     />
     {
       page === 'home' && !notFound && (

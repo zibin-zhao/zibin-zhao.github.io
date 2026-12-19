@@ -2,7 +2,7 @@
 
 A bilingual Astro portfolio with a full-viewport Lanting Xu discovery interface. Original words respond to exploration and open a book-like reading sheet. One Highlight button, lettered with the earlier sourced 一觀 glyphs, brings out hidden words in dark ink while the surroundings soften. A small sourced 昔 glyph provides access to Past versions only while Highlight is active. Names appear individually on hover or keyboard focus. Contents and language controls are also discovered inside the 蘭亭 words.
 
-Production address: [zibinzhao.com](https://zibinzhao.com/). Merges into `main` are published through the existing [GitHub Pages workflow](https://github.com/zibin-zhao/zibin-zhao.github.io/actions/workflows/deploy.yml).
+Production address: [zibinzhao.com](https://zibinzhao.com/). Merges into `main` are published through the [GitHub Pages workflow](https://github.com/zibin-zhao/zibin-zhao.github.io/actions/workflows/deploy.yml), which first runs `npm run verify` and the browser tests and publishes nothing if either fails. Pull requests run the same checks without publishing.
 
 ## Development
 
@@ -47,4 +47,4 @@ The September 10 source-fidelity correction supersedes the earlier gathered-char
 
 ## Release workflow
 
-The current production CV PDF and embedded application bundles are preserved. The sharing image is captured from the Lanting homepage. Before a release, run the static and browser checks, merge into `main`, push `main`, and verify the resulting GitHub Pages deployment and live routes. The dated local verification documents describe the checks completed before publication.
+The current production CV PDF and embedded application bundles are preserved. The sharing image `public/og.jpg` is captured from the Lanting homepage by `tools/generate-exports.mjs`. `favicon.ico` and `apple-touch-icon.png` are drawn from `favicon.svg`; the touch icon is square because iOS rounds its corners. Before a release, run the static and browser checks, merge into `main`, push `main`, and verify the resulting GitHub Pages deployment and live routes. The dated local verification documents describe the checks completed before publication.

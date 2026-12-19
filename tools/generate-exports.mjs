@@ -51,9 +51,15 @@ try {
     await Promise.all([...document.images].map((image) => image.decode()));
   });
   await page.locator('[data-lanting]').waitFor({ state: 'visible' });
-  await page.screenshot({ path: 'public/og.png', animations: 'disabled', fullPage: false });
+  await page.screenshot({
+    path: 'public/og.jpg',
+    type: 'jpeg',
+    quality: 82,
+    animations: 'disabled',
+    fullPage: false,
+  });
   console.log(
-    `Generated ${ogOnly ? 'public/og.png' : 'public/cv.pdf and public/og.png'} from the local Lanting site (1200 x 630).`,
+    `Generated ${ogOnly ? 'public/og.jpg' : 'public/cv.pdf and public/og.jpg'} from the local Lanting site (1200 x 630).`,
   );
 } finally {
   await browser.close();
