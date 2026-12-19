@@ -28,6 +28,18 @@ for (const lang of ['en', 'zh'] as const) {
       );
       expect(await page.locator('meta[name="description"]').getAttribute('content')).toBeTruthy();
       await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(3);
+      const headAssets = await page.evaluate(() => [
+        document.querySelector('meta[property="og:image"]')?.getAttribute('content'),
+        document.querySelector('meta[name="twitter:image"]')?.getAttribute('content'),
+        document.querySelector('link[rel="icon"][href$=".ico"]')?.getAttribute('href'),
+        document.querySelector('link[rel="icon"][href$=".svg"]')?.getAttribute('href'),
+        document.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href'),
+      ]);
+      for (const asset of headAssets) {
+        expect(asset, 'share image and icons are declared in the page head').toBeTruthy();
+        const path = asset!.replace('https://zibinzhao.com', '');
+        expect((await request.get(path)).status(), path).toBe(200);
+      }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
       );

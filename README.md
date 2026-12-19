@@ -6,7 +6,7 @@ Production address: [zibinzhao.com](https://zibinzhao.com/). Merges into `main` 
 
 ## Development
 
-Use Node 22.13 or newer in a supported even-numbered release.
+Use Node 22.22.1 or newer in a supported even-numbered release (required by Astro 7.4 and its sitemap dependency).
 
 ```sh
 npm ci
@@ -47,4 +47,4 @@ The September 10 source-fidelity correction supersedes the earlier gathered-char
 
 ## Release workflow
 
-The current production CV PDF and embedded application bundles are preserved. The sharing image `public/og.jpg` is captured from the Lanting homepage by `tools/generate-exports.mjs`. `favicon.ico` and `apple-touch-icon.png` are drawn from `favicon.svg`; the touch icon is square because iOS rounds its corners. Before a release, run the static and browser checks, merge into `main`, push `main`, and verify the resulting GitHub Pages deployment and live routes. The dated local verification documents describe the checks completed before publication.
+The current production CV PDF and embedded application bundles are preserved. The sharing image `public/og.jpg` is a JPEG of the earlier Lanting homepage capture, which still showed the name and Menu bar; `tools/generate-exports.mjs` would replace it with a capture of the current homepage, which has neither. `public/og.png` stays because the archived past designs and `tools/archive_past_designs.py` still use it. `favicon.ico` and `apple-touch-icon.png` are drawn from `favicon.svg`; the touch icon is square because iOS rounds its corners. Before a release, run the static and browser checks, merge into `main`, push `main`, and verify the resulting GitHub Pages deployment and live routes. The dated local verification documents describe the checks completed before publication.
