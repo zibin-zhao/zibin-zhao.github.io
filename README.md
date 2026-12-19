@@ -2,11 +2,11 @@
 
 A bilingual Astro portfolio with a full-viewport Lanting Xu discovery interface. Original words respond to exploration and open a book-like reading sheet. One Highlight button, lettered with the earlier sourced 一觀 glyphs, brings out hidden words in dark ink while the surroundings soften. A small sourced 昔 glyph provides access to Past versions only while Highlight is active. Names appear individually on hover or keyboard focus. Contents and language controls are also discovered inside the 蘭亭 words.
 
-Production address: [zibinzhao.com](https://zibinzhao.com/). Merges into `main` are published through the [GitHub Pages workflow](https://github.com/zibin-zhao/zibin-zhao.github.io/actions/workflows/deploy.yml), which first runs `npm run verify` and the browser tests and publishes nothing if either fails. Pull requests run the same checks without publishing.
+Production address: [zibinzhao.com](https://zibinzhao.com/). Merges into `main` are published through the [GitHub Pages workflow](https://github.com/zibin-zhao/zibin-zhao.github.io/actions/workflows/deploy.yml), which first runs `npm run verify` and the browser tests and publishes nothing if either fails. Pull requests and manual runs only run the checks; only a push to `main` publishes.
 
 ## Development
 
-Use Node 22.22.1 or newer in a supported even-numbered release (required by Astro 7.4 and its sitemap dependency).
+Use Node 22.22.3 or newer in a supported even-numbered release (required by Astro 7.4, its sitemap dependency and the Astro lint parser).
 
 ```sh
 npm ci

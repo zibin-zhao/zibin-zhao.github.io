@@ -1,7 +1,22 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type APIRequestContext, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { pages, pathFor } from '../../src/lib/i18n';
 import { promptPack } from '../../src/data/prompts';
+
+async function expectIcons(page: Page, request: APIRequestContext) {
+  const icons = await page
+    .locator('link[rel="icon"], link[rel="apple-touch-icon"]')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+  expect(icons).toEqual(['/favicon.ico', '/favicon.svg', '/apple-touch-icon.png']);
+  for (const icon of icons) expect((await request.get(icon!)).status(), icon!).toBe(200);
+}
+
+test('past-design viewers declare the site icons in both languages', async ({ page, request }) => {
+  for (const route of ['/past/18-grail/', '/zh/past/18-grail/']) {
+    await page.goto(route);
+    await expectIcons(page, request);
+  }
+});
 
 for (const lang of ['en', 'zh'] as const) {
   for (const name of pages) {
@@ -34,6 +49,10 @@ for (const lang of ['en', 'zh'] as const) {
         document.querySelector('link[rel="icon"][href$=".ico"]')?.getAttribute('href'),
         document.querySelector('link[rel="icon"][href$=".svg"]')?.getAttribute('href'),
         document.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href'),
+      ]);
+      expect(headAssets.slice(0, 2)).toEqual([
+        'https://zibinzhao.com/og.jpg',
+        'https://zibinzhao.com/og.jpg',
       ]);
       for (const asset of headAssets) {
         expect(asset, 'share image and icons are declared in the page head').toBeTruthy();
@@ -237,6 +256,7 @@ test('404 and public demo entry points provide recovery and allow zoom', async (
 }) => {
   const response = await page.goto('/this-page-does-not-exist/');
   expect(response?.status()).toBe(404);
+  await expectIcons(page, request);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('This path ends here.');
   await page.getByRole('link', { name: 'Back to home' }).click();
   await expect(page).toHaveURL(/43229\/$/);

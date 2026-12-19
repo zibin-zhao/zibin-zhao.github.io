@@ -10,9 +10,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages-${{ github.ref }}
-  # Never cut off a release in progress on main; older checks elsewhere may be cancelled.
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  # Releases (pushes to main) queue on their own; manual and pull-request checks never displace them.
+  group: pages-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'push' }}
 
 jobs:
   verify:
@@ -30,7 +30,7 @@ jobs:
 
   build:
     needs: verify
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

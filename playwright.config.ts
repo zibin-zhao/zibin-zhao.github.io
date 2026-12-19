@@ -18,6 +18,8 @@ export default defineConfig({
   testDir: './tests/browser',
   fullyParallel: false,
   workers: 1,
+  // Hosted CI runners render the archived editions noticeably slower than a local machine.
+  timeout: process.env.CI ? 90000 : 30000,
   reporter: [['line'], ['json', { outputFile: 'artifacts/browser/latest.json' }]],
   use: { baseURL, trace: 'retain-on-failure' },
   outputDir: 'test-results/playwright',

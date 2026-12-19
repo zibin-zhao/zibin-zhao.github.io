@@ -193,9 +193,10 @@ test('discovery enlarges the original writing around its center and restores the
     { before: before.toString('base64'), after: after.toString('base64') },
   );
   expect(difference.sameSize).toBe(true);
-  // Chromium re-rasterizes a fractional crop boundary by up to two channel steps.
-  // Allow that tiny edge variation, while rejecting altered ink or a remaining overlay.
-  expect(difference.maxChannelChange).toBeLessThanOrEqual(2);
+  // Chromium re-rasterizes a fractional crop boundary by up to two channel steps
+  // (four with the software renderer on Linux CI). Allow that tiny edge variation,
+  // while the changed-pixel ratio below still rejects altered ink or a remaining overlay.
+  expect(difference.maxChannelChange).toBeLessThanOrEqual(process.platform === 'linux' ? 4 : 2);
   expect(difference.changedRatio).toBeLessThanOrEqual(0.0001);
 });
 
