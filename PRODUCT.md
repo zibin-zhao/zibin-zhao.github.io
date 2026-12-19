@@ -2,7 +2,7 @@
 
 Canonical direction: September 10, 2026.
 
-A visitor arrives inside an unfamiliar manuscript and discovers the person and work by exploring it. The desktop opening fills the browser viewport with the original Lanting Xu reproduction. There is no exposed homepage name, navigation bar, instruction strip, progress counter, or content inventory.
+A visitor arrives inside an unfamiliar manuscript and discovers the person and work by exploring it. The desktop opening fills the browser viewport with the original Lanting Xu reproduction. There is no permanent homepage name, navigation bar, instruction strip, progress counter, or content inventory. The first visit alone shows a brief introduction (see Discovery and reading).
 
 This brief supersedes the earlier visible menu, below-fold index, puzzle contours, and mixed utility typography. The source manuscript and factual portfolio remain canonical. A single optional Highlight control restores findability without exposing a navigation bar.
 
@@ -10,7 +10,9 @@ This brief supersedes the earlier visible menu, below-fold index, puzzle contour
 
 The complete scan retains its proportions and original arrangement. Native horizontal scrolling follows the columns. A mouse wheel also moves through the writing; touch and keyboard navigation remain native. No scroll instruction is displayed.
 
-Twelve transparent regions lie over existing words. Proximity gently enlarges the current word and reinforces its dark ink. Hover and keyboard focus reveal one destination note at a time. Moving away returns the writing to the original scan. Clicking or tapping opens a rectangular reading sheet from that point. There is no mandatory order, timed introduction, or discovery quota.
+Twelve transparent regions lie over existing words. Proximity gently enlarges the current word and reinforces its dark ink. Hover and keyboard focus reveal one destination note at a time. Moving away returns the writing to the original scan. Clicking or tapping opens a rectangular reading sheet from that point. There is no mandatory order or discovery quota.
+
+On the first visit only, Highlight turns on by itself for six seconds and one short note beside 一觀 names the person and says the darker words open the research, projects, and CV. The manuscript then returns to the original. Any click, tap, scroll, or key press ends the note at once and keeps Highlight on. A shared reading link skips the introduction, which then waits for a later plain visit. Returning visitors never see it again.
 
 The only visible homepage button uses the earlier original-manuscript 一觀 lettering, with the accessible name Highlight (显影). It has no filled background or box border. Activating it temporarily softens the surrounding manuscript while the twelve entry regions retain clear dark ink. Names appear individually on hover or keyboard focus, keeping the revealed manuscript free of a label inventory. Past versions stays behind a small sourced 昔 glyph, visible only during Highlight and identified by its accessible name and hover title. That glyph opens the eight retained editions with names and dates. Toggling Highlight off restores the original manuscript and conceals the history glyph. Returning from an edition restores the list; closing it returns focus to the history glyph.
 

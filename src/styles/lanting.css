@@ -86,6 +86,43 @@ body {
   flex-wrap: wrap;
   justify-content: flex-end;
 }
+/* First visit only: Highlight shows for a few seconds with one note beside the 一觀 button. */
+.first-visit-note {
+  position: absolute;
+  right: calc(100% + 14px);
+  bottom: 0;
+  width: max-content;
+  max-width: min(340px, calc(100vw - 120px));
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid rgb(70 50 30 / 0.28);
+  background: rgb(244 236 218 / 0.96);
+  box-shadow: 0 1px 10px rgb(40 25 10 / 0.1);
+  color: var(--ink);
+  font: 0.9375rem/1.5 var(--reading-font);
+  transition: opacity 400ms ease-out;
+}
+.first-visit-note small {
+  display: block;
+  margin-top: 5px;
+  color: #6a5a48;
+  font-size: 0.8125rem;
+}
+.first-visit-note::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  bottom: 17px;
+  width: 9px;
+  height: 9px;
+  border-right: 1px solid rgb(70 50 30 / 0.28);
+  border-bottom: 1px solid rgb(70 50 30 / 0.28);
+  background: rgb(244 236 218);
+  transform: rotate(-45deg);
+}
+.first-visit-note[data-leaving] {
+  opacity: 0;
+}
 .reveal-button,
 .revealed-past {
   min-height: 44px;
@@ -620,6 +657,28 @@ body {
     top: max(16px, env(safe-area-inset-top));
     bottom: auto;
   }
+  .first-visit-note {
+    top: 0;
+    bottom: auto;
+  }
+  .first-visit-note::after {
+    top: 17px;
+    bottom: auto;
+  }
+}
+@media (max-width: 600px) and (min-height: 501px) {
+  .first-visit-note {
+    right: 0;
+    bottom: calc(100% + 12px);
+    width: calc(100vw - 40px);
+    max-width: none;
+    font-size: 0.875rem;
+  }
+  .first-visit-note::after {
+    right: 17px;
+    bottom: -6px;
+    transform: rotate(45deg);
+  }
 }
 @media (max-width: 600px) {
   .header-inner {
@@ -695,7 +754,8 @@ body {
     .fragment-surface,
     .fragment-surface::before,
     .fragment-ink,
-    .fragment-caption {
+    .fragment-caption,
+    .first-visit-note {
       transition: none !important;
     }
   }

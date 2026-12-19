@@ -21,7 +21,15 @@ export default defineConfig({
   // Hosted CI runners render the archived editions noticeably slower than a local machine.
   timeout: process.env.CI ? 90000 : 30000,
   reporter: [['line'], ['json', { outputFile: 'artifacts/browser/latest.json' }]],
-  use: { baseURL, trace: 'retain-on-failure' },
+  use: {
+    baseURL,
+    trace: 'retain-on-failure',
+    // Every test is a returning visitor unless it clears this (see first-visit.spec.ts).
+    storageState: {
+      cookies: [],
+      origins: [{ origin: baseURL, localStorage: [{ name: 'lanting-intro-seen', value: '1' }] }],
+    },
+  },
   outputDir: 'test-results/playwright',
   webServer: {
     command: 'npm run preview -- --host 127.0.0.1 --port 43229 --ignore-lock',
@@ -39,7 +47,12 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'], viewport: { width: 390, height: 844 } } },
     {
       name: 'webkit-phone',
-      testMatch: ['**/lanting.spec.ts', '**/discovery.spec.ts', '**/past-designs.spec.ts'],
+      testMatch: [
+        '**/lanting.spec.ts',
+        '**/discovery.spec.ts',
+        '**/past-designs.spec.ts',
+        '**/first-visit.spec.ts',
+      ],
       use: { ...devices['iPhone 13'] },
     },
   ],

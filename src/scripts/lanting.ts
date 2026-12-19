@@ -18,6 +18,8 @@ if (root && dialog) {
   const reveal = root.querySelector<HTMLButtonElement>('[data-reveal]')!;
   const pastLink = root.querySelector<HTMLAnchorElement>('[data-past-entry]')!;
   const revealStatus = root.querySelector<HTMLElement>('[data-reveal-status]')!;
+  const introNote = root.querySelector<HTMLElement>('[data-intro-note]')!;
+  const manuscriptImage = root.querySelector<HTMLImageElement>('[data-manuscript-image]')!;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const hover = matchMedia('(hover: hover) and (pointer: fine)');
   let launcher: HTMLElement | null = null;
@@ -304,4 +306,41 @@ if (root && dialog) {
   window.addEventListener('pageshow', syncHistory);
   root.dataset.ready = 'true';
   syncHistory();
+  if (!location.hash) startIntro();
+
+  // The first visit shows Highlight for a few seconds with one note, then returns to the
+  // original manuscript. Any interaction ends the note early and keeps Highlight on.
+  function startIntro() {
+    const seenKey = 'lanting-intro-seen';
+    try {
+      if (localStorage.getItem(seenKey)) return;
+      localStorage.setItem(seenKey, '1');
+    } catch {
+      // Without storage the note still shows once per visit.
+    }
+    const interactions = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const;
+    let timer = 0;
+    const finish = (interacted: boolean) => {
+      window.clearTimeout(timer);
+      interactions.forEach((type) => window.removeEventListener(type, onInteract, true));
+      if (interacted) setRevealed(true);
+      else if (!dialog!.open) setRevealed(false);
+      introNote.dataset.leaving = '';
+      window.setTimeout(() => (introNote.hidden = true), reduceMotion.matches ? 0 : 400);
+    };
+    const onInteract = () => finish(true);
+    const begin = () => {
+      if (dialog!.open || root!.dataset.revealed === 'true') return;
+      setRevealed(true);
+      // The history glyph belongs to a deliberate Highlight, not to the introduction.
+      pastLink.hidden = true;
+      introNote.hidden = false;
+      revealStatus.textContent = introNote.textContent!.replace(/\s+/g, ' ').trim();
+      interactions.forEach((type) =>
+        window.addEventListener(type, onInteract, { capture: true, passive: true }),
+      );
+      timer = window.setTimeout(() => finish(false), 6000);
+    };
+    manuscriptImage.decode().then(begin, begin);
+  }
 }

@@ -1,6 +1,6 @@
 # Zibin Zhao, between the lines
 
-A bilingual Astro portfolio with a full-viewport Lanting Xu discovery interface. Original words respond to exploration and open a book-like reading sheet. One Highlight button, lettered with the earlier sourced 一觀 glyphs, brings out hidden words in dark ink while the surroundings soften. A small sourced 昔 glyph provides access to Past versions only while Highlight is active. Names appear individually on hover or keyboard focus. Contents and language controls are also discovered inside the 蘭亭 words.
+A bilingual Astro portfolio with a full-viewport Lanting Xu discovery interface. Original words respond to exploration and open a book-like reading sheet. One Highlight button, lettered with the earlier sourced 一觀 glyphs, brings out hidden words in dark ink while the surroundings soften. A small sourced 昔 glyph provides access to Past versions only while Highlight is active. Names appear individually on hover or keyboard focus. Contents and language controls are also discovered inside the 蘭亭 words. On the first visit, Highlight shows itself for six seconds with one note naming the person and pointing to the darker words.
 
 Production address: [zibinzhao.com](https://zibinzhao.com/). Merges into `main` are published through the [GitHub Pages workflow](https://github.com/zibin-zhao/zibin-zhao.github.io/actions/workflows/deploy.yml), which first runs `npm run verify` and the browser tests and publishes nothing if either fails. Pull requests and manual runs only run the checks; only a push to `main` publishes.
 
@@ -15,7 +15,7 @@ npm run verify
 npm run test:browser
 ```
 
-Static verification runs formatting, lint, Astro checks, unit tests, and the build. Browser tests use a separate preview on port 43229. Run the build first. Install test browsers with `npx playwright install chromium webkit` if needed. The final tests exercise desktop Chromium, phone Chromium, and the calligraphic interface in phone WebKit.
+Static verification runs formatting, lint, Astro checks, unit tests, and the build. Browser tests use a separate preview on port 43229 and run as returning visitors; `tests/browser/first-visit.spec.ts` clears that to cover the first visit. Run the build first. Install test browsers with `npx playwright install chromium webkit` if needed. The final tests exercise desktop Chromium, phone Chromium, and the calligraphic interface in phone WebKit.
 
 ## Implementation
 
@@ -24,7 +24,7 @@ Static verification runs formatting, lint, Astro checks, unit tests, and the bui
 - `src/components/InkText.astro`: collected-character UI lettering outside the manuscript.
 - `src/data/lanting.ts`: source dimensions and twelve original-word interaction regions.
 - `src/styles/lanting.css`: the scroll viewport, transparent contours, discovery, and reading.
-- `src/scripts/lanting.ts`: Highlight, proximity, mouse-wheel panning, reader history, transitions, and focus restoration.
+- `src/scripts/lanting.ts`: Highlight, the first-visit introduction, proximity, mouse-wheel panning, reader history, transitions, and focus restoration.
 - `src/lib/archive-content.ts`, `src/data/`, and `src/content/publications/`: retained factual content.
 
 See [product direction](PRODUCT.md), [design](DESIGN.md), [source notes](docs/lanting-assets.md), and [current verification](docs/manuscript-discovery-verification.md). Earlier dated archives describe previous implementations.
