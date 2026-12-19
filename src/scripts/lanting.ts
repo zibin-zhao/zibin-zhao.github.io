@@ -312,25 +312,37 @@ if (root && dialog) {
   // original manuscript. Any interaction ends the note early and keeps Highlight on.
   function startIntro() {
     const seenKey = 'lanting-intro-seen';
-    try {
-      if (localStorage.getItem(seenKey)) return;
-      localStorage.setItem(seenKey, '1');
-    } catch {
-      // Without storage the note still shows once per visit.
-    }
+    const storage = (write: boolean) => {
+      try {
+        if (write) localStorage.setItem(seenKey, '1');
+        return Boolean(localStorage.getItem(seenKey));
+      } catch {
+        // Without storage the note still shows once per visit.
+        return false;
+      }
+    };
+    if (storage(false)) return;
     const interactions = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const;
     let timer = 0;
+    // Interaction keeps a normal Highlight (with 昔); pressing 一觀 then toggles it off through
+    // its own click as usual. Running out of time restores the original manuscript.
     const finish = (interacted: boolean) => {
       window.clearTimeout(timer);
       interactions.forEach((type) => window.removeEventListener(type, onInteract, true));
+      fragments.forEach((fragment) => fragment.removeEventListener('pointerover', onHover));
       if (interacted) setRevealed(true);
       else if (!dialog!.open) setRevealed(false);
       introNote.dataset.leaving = '';
       window.setTimeout(() => (introNote.hidden = true), reduceMotion.matches ? 0 : 400);
     };
     const onInteract = () => finish(true);
+    // Hovering a darker word to read its name must not switch the ink off beneath the pointer.
+    const onHover = (event: PointerEvent) => {
+      if (event.pointerType !== 'touch') finish(true);
+    };
     const begin = () => {
       if (dialog!.open || root!.dataset.revealed === 'true') return;
+      storage(true);
       setRevealed(true);
       // The history glyph belongs to a deliberate Highlight, not to the introduction.
       pastLink.hidden = true;
@@ -339,8 +351,19 @@ if (root && dialog) {
       interactions.forEach((type) =>
         window.addEventListener(type, onInteract, { capture: true, passive: true }),
       );
-      timer = window.setTimeout(() => finish(false), 6000);
+      fragments.forEach((fragment) => fragment.addEventListener('pointerover', onHover));
+      timer = window.setTimeout(() => finish(false), 9000);
     };
-    manuscriptImage.decode().then(begin, begin);
+    // A link opened in a background tab waits until the visitor actually looks at it.
+    const beginWhenVisible = () => {
+      if (document.visibilityState === 'visible') return begin();
+      const onVisible = () => {
+        if (document.visibilityState !== 'visible') return;
+        document.removeEventListener('visibilitychange', onVisible);
+        begin();
+      };
+      document.addEventListener('visibilitychange', onVisible);
+    };
+    manuscriptImage.decode().then(beginWhenVisible, beginWhenVisible);
   }
 }

@@ -101,12 +101,14 @@ body {
   color: var(--ink);
   font: 0.9375rem/1.5 var(--reading-font);
   transition: opacity 400ms ease-out;
+  /* Taps and the wheel reach the manuscript beneath; the first one also ends the note. */
+  pointer-events: none;
 }
 .first-visit-note small {
   display: block;
   margin-top: 5px;
   color: #6a5a48;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 .first-visit-note::after {
   content: '';

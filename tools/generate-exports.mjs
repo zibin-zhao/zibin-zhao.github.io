@@ -23,6 +23,8 @@ try {
     deviceScaleFactor: 1,
     reducedMotion: 'reduce',
   });
+  // Capture the resting manuscript, not the first-visit introduction.
+  await page.addInitScript(() => globalThis.localStorage.setItem('lanting-intro-seen', '1'));
   if (!ogOnly) {
     await page.goto(baseURL + '/cv/', { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
